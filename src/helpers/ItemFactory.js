@@ -8355,6 +8355,88 @@ identifier="Ch5_Modeling_3" title="Ch5_Modeling_3">
     </qti-assessment-item>`
   },
   {
+    "identifier": "pci-graphing-interaction-7",
+    "guid": "0000-0022-000g",
+    "xml": `<qti-assessment-item xmlns="http://www.imsglobal.org/xsd/imsqtiasi_v3p0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" adaptive="false" identifier="pci-graphing-interaction-7" time-dependent="false" title="PCI Graphing Interaction Record" xml:lang="en-US" xsi:schemaLocation="http://www.imsglobal.org/xsd/imsqtiasi_v3p0 https://purl.imsglobal.org/spec/qti/v3p0/schema/xsd/imsqti_asiv3p0p1_v1p0.xsd http://www.w3.org/1998/Math/MathML https://purl.imsglobal.org/spec/mathml/v3p0/schema/xsd/mathml3.xsd">
+      <qti-response-declaration cardinality="record" identifier="RESPONSE">
+        <qti-correct-response>
+          <qti-value base-type="point" field-identifier="p1">-3 0</qti-value>
+          <qti-value base-type="point" field-identifier="p2">0 -2</qti-value>
+          <qti-value base-type="float" field-identifier="s">-0.67</qti-value>
+          <qti-value base-type="float" field-identifier="yi">-2</qti-value>
+        </qti-correct-response>
+      </qti-response-declaration>
+      <qti-item-body>
+        <div class="qti-layout-row">
+          <div class="qti-layout-col12">
+            <p class="stimulus">Draw the graph of the inverse of <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>-</mo><mfrac bevelled="false"><mi>3</mi><mi>2</mi></mfrac><mo>⁢</mo><mi>x</mi><mo>-</mo><mi>3</mi></mrow></math> on the coordinate grid below.</p>
+            <p><strong>Note:</strong> This version of the PCI Graphing Interaction produces a response of <strong>RECORD cardinality with 5 fields</strong>.</p>
+            <qti-portable-custom-interaction
+              custom-interaction-type-identifier="urn:ampup:pci:2026:graphingInteraction:record"
+              data-axislinewidth="3"
+              data-borderlinewidth="3"
+              data-graphtype="line"
+              data-height="400"
+              data-hlines="10"
+              data-id="graph"
+              data-invalidresponsemessage="You must plot two points to answer this question."
+              data-maxpoints="2"
+              data-minpoints="2"
+              data-planetype="default"
+              data-steplinewidth="1"
+              data-title=""
+              data-vlines="10"
+              data-width="400"
+              data-xaxis="{ &quot;step&quot;: 1, &quot;substeps&quot;: 1, &quot;label&quot;: &quot;x&quot;, &quot;labelprecision&quot;: 0, &quot;precision&quot;: 0 }"
+              data-yaxis="{ &quot;step&quot;: 1, &quot;substeps&quot;: 1, &quot;label&quot;: &quot;f(x)&quot;, &quot;labelprecision&quot;: 0, &quot;precision&quot;: 0 }"
+              module="GraphingInteraction"
+              response-identifier="RESPONSE"
+              data-item-path-uri="https://storage.googleapis.com/bank-dev-ampup/c/54393195-3146-417d-ba1f-eb80dc5a30e8/43894675-a8cb-4846-b594-29fcd130bc7f/a4c74f1a-b20f-445a-8092-725df71e69b8/items/item-7/">
+              <qti-interaction-markup>
+                <div class="graph-container" id="graph"></div>
+              </qti-interaction-markup>
+              <qti-stylesheet href="https://storage.googleapis.com/bank-dev-ampup/c/54393195-3146-417d-ba1f-eb80dc5a30e8/43894675-a8cb-4846-b594-29fcd130bc7f/a4c74f1a-b20f-445a-8092-725df71e69b8/items/item-7/css/styles.css" type="text/css"/>
+            </qti-portable-custom-interaction>
+          </div>
+        </div>
+      </qti-item-body>
+      <qti-response-processing>
+        <qti-response-condition>
+          <qti-response-if>
+            <qti-and>
+              <!-- Check slope -->
+              <qti-equal-rounded rounding-mode="decimalPlaces" figures="2">
+                <qti-field-value field-identifier="s">
+                  <qti-variable identifier="RESPONSE"/>
+                </qti-field-value>
+                <qti-field-value field-identifier="s">
+                  <qti-correct identifier="RESPONSE"/>
+                </qti-field-value>
+              </qti-equal-rounded>
+              <!-- Check y-intercept -->
+              <qti-equal-rounded rounding-mode="decimalPlaces" figures="2">
+                <qti-field-value field-identifier="yi">
+                  <qti-variable identifier="RESPONSE"/>
+                </qti-field-value>
+                <qti-field-value field-identifier="yi">
+                  <qti-correct identifier="RESPONSE"/>
+                </qti-field-value>
+              </qti-equal-rounded>
+            </qti-and>
+            <qti-set-outcome-value identifier="SCORE">
+              <qti-base-value base-type="float">1</qti-base-value>
+            </qti-set-outcome-value>
+          </qti-response-if>
+          <qti-response-else>
+            <qti-set-outcome-value identifier="SCORE">
+              <qti-base-value base-type="float">0</qti-base-value>
+            </qti-set-outcome-value>
+          </qti-response-else>
+        </qti-response-condition>
+      </qti-response-processing>
+    </qti-assessment-item>`
+  },
+  {
     "identifier": "measuringPh",
     "guid": "0000-0022-0001",
     "submissionMode": "individual",

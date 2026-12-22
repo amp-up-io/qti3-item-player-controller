@@ -387,6 +387,7 @@
                 <Sample identifier="measuringPh" title="HMH - Measuring Ph" @sampleSelected="handleSampleSelected"/>
                 <Sample identifier="pci-graphing-interaction-1" title="Amp-up Graphing - ScatterPlot" @sampleSelected="handleSampleSelected"/>
                 <Sample identifier="pci-graphing-interaction-2" title="Amp-up Graphing - Line" @sampleSelected="handleSampleSelected"/>
+                <Sample identifier="pci-graphing-interaction-7" title="Amp-up Graphing - Line - Record" @sampleSelected="handleSampleSelected"/>
                 <Sample identifier="pci-graphing-interaction-variables" title="Amp-up Graphing - Variables" @sampleSelected="handleSampleSelected"/>
                 <Sample identifier="pci-graphing-interaction-altconfig" title="Amp-up Graphing - Alt Config" @sampleSelected="handleSampleSelected"/>
                 <Sample identifier="pci-graphing-interaction-altconfig-modules" title="Amp-up Graphing - Alt Config Modules" @sampleSelected="handleSampleSelected"/>

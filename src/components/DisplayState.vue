@@ -41,8 +41,11 @@ export default {
       let s = ''
 
       state.responseVariables.forEach((responseVariable) => {
-        const value = JSON.stringify(responseVariable.value, undefined, 2)
-        s += `<tr><td>${responseVariable.identifier}</td><td>${value}</td></tr>`
+        const value = 
+                (responseVariable.cardinality === 'record')
+                  ? JSON.stringify(this.serializeRecordVariableValue(responseVariable.value), undefined, 2)
+                  : JSON.stringify(responseVariable.value, undefined, 2)
+        s += `<tr><td class="display-state">${responseVariable.identifier}</td><td><pre class="display-state">${value}</pre></td></tr>`
       })
 
       return `${header}${s}</tbody></table></div>`
@@ -61,11 +64,30 @@ export default {
       state.outcomeVariables.forEach((outcomeVariable) => {
         // Skip completionStatus when not adaptive
         if ((outcomeVariable.identifier === 'completionStatus') && !isAdaptive) return
-        const value = JSON.stringify(outcomeVariable.value, undefined, 2)
-        s += `<tr><td>${outcomeVariable.identifier}</td><td>${value}</td></tr>`
+        const value = 
+                (outcomeVariable.cardinality === 'record')
+                  ? JSON.stringify(this.serializeRecordVariableValue(outcomeVariable.value), undefined, 2)
+                  : JSON.stringify(outcomeVariable.value, undefined, 2)
+        s += `<tr><td class="display-state">${outcomeVariable.identifier}</td><td><pre class="display-state">${value}</pre></td></tr>`
       })
 
       return `${header}${s}</tbody></table></div>`
+    },
+
+    serializeRecordVariableValue (value) {
+      // Bail if the Record value is null; i.e., no fields.
+      if (value === null) return null
+      return this.transformRecordFields(value)
+    },
+
+    transformRecordFields (value) {
+      let obj = Object.create(null)
+      for (let [k,v] of value) {
+        // Create a new Object of the RecordField that
+        // includes just the baseType and value.
+        obj[k] = v
+      }
+      return obj
     }
 
   },
@@ -80,5 +102,13 @@ export default {
   font-size: smaller;
   line-height: 0.875rem;
   border: 1px solid black;
+}
+
+td.display-state {
+  font-size: 13px;
+}
+
+pre.display-state {
+  font-size: 12px;
 }
 </style>
